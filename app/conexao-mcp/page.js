@@ -15,7 +15,6 @@ import { SITE, TRUST_LINE } from "@/lib/site";
 // Avançado): não prometer ativação sozinha. Sobre o ChatGPT, não listar planos.
 // Mudou o sistema, mude aqui.
 
-
 const TITLE = "Conexão via MCP com o Claude e o ChatGPT";
 const DESCRIPTION =
   "Conecte o Numin ao Claude ou ao ChatGPT e consulte saldos, contas a vencer e lançamentos conversando. Com sua permissão, o assistente também lança receitas e despesas e dá baixa.";
