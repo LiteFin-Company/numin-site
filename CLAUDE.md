@@ -36,7 +36,7 @@ npm run build                          # build estático
 - **Tagline e assinatura:** a tagline "Controle financeiro inteligente" acompanha a logo (só em logo com 200 px de largura ou mais). A assinatura de campanha do site é "Seus números, inteligentes."
 - **Nunca sugerir IA** (faísca, robô, "assistente inteligente", "agentes de IA"). Exceção: a seção e o recurso "Conexão via MCP" podem citar Claude, ChatGPT e "assistente de IA".
 - **Ícones:** `lucide-react`. **Nunca emoji.**
-- **Só afirmar o que o app faz.** Funcionalidade, integração ou garantia de segurança no site precisa existir no código do app; o que ainda não existe aparece como "Em breve" (é o caso do MCP). Na página de segurança, não dizer onde ficam os dados.
+- **Só afirmar o que o app faz.** Funcionalidade, integração ou garantia de segurança no site precisa existir no código do app; o que ainda não existe aparece como "Em breve". Na página de segurança, não dizer onde ficam os dados.
 - **Planos e preços** vivem em `lib/site.js` (`PLANS`); mudança de preço ou de oferta só a pedido do Rafael.
 - **Páginas legais** (`privacidade`, `termos`) não mudam sem pedido explícito do Rafael.
 

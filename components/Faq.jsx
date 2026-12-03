@@ -16,7 +16,19 @@ export default function Faq({ items = FAQ, name = "faq" }) {
               className="shrink-0 text-brand-600 transition-transform duration-300 group-open:rotate-180"
             />
           </summary>
-          <p className="pb-5 text-muted">{item.a}</p>
+          <p className="pb-5 text-muted">
+            {item.a}
+            {/* Link opcional depois da resposta; fica fora do JSON-LD, que usa só `a`. */}
+            {item.link && (
+              <>
+                {" "}
+                <a href={item.link.href} className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+                  {item.link.label}
+                </a>
+                .
+              </>
+            )}
+          </p>
         </details>
       ))}
     </div>
