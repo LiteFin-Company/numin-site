@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  ArrowRight, Sun, Wallet, ListFilter, BookUser, TrendingUp, TrendingDown, CheckCheck, Building2, KeyRound,
+  ArrowRight, Sun, Wallet, ListFilter, BookUser, TrendingUp, CheckCheck, Building2, KeyRound,
   Unplug, UserX, History, ShieldCheck, Gauge, Repeat2, CreditCard, ArrowLeftRight, RefreshCcw, PencilOff,
   MessageSquarePlus, Eye, PenLine,
 } from "lucide-react";
@@ -15,7 +15,6 @@ import { SITE, TRUST_LINE } from "@/lib/site";
 // Avançado): não prometer ativação sozinha. Sobre o ChatGPT, não listar planos.
 // Mudou o sistema, mude aqui.
 
-const MCP_URL = "https://api.numin.com.br/mcp";
 
 const TITLE = "Conexão via MCP com o Claude e o ChatGPT";
 const DESCRIPTION =
@@ -45,8 +44,7 @@ const ACCESS = [
     title: "Consultar e lançar",
     desc: "Tudo do acesso de consulta e mais:",
     items: [
-      { icon: TrendingUp, text: "Criar receita" },
-      { icon: TrendingDown, text: "Criar despesa, com parcelas ou repetição" },
+      { icon: TrendingUp, text: "Criar receita ou despesa, com parcelas ou repetição" },
       { icon: CheckCheck, text: "Dar baixa total ou parcial" },
     ],
   },
@@ -64,7 +62,7 @@ const SECURITY = [
   { icon: KeyRound, title: "Você autoriza", desc: "A conexão só existe depois que alguém da empresa entra no Numin e clica em Permitir acesso." },
   { icon: Building2, title: "Uma empresa, um acesso", desc: "Quem conecta escolhe a organização e o acesso: só consultar, ou consultar e lançar." },
   { icon: Unplug, title: "Desconecte quando quiser", desc: "Em Configurações › Integrações › Conexão via MCP, a qualquer momento." },
-  { icon: UserX, title: "Cai sozinha", desc: "Se a pessoa sai da empresa, troca a senha ou perde a permissão, a conexão deixa de funcionar." },
+  { icon: UserX, title: "Acompanha a pessoa", desc: "Se a pessoa sai da empresa ou troca a senha, a conexão cai. Se passa a visualizadora, deixa de lançar na hora." },
   { icon: History, title: "Tudo no histórico", desc: "O que o assistente lança aparece no histórico como feito pela Conexão via MCP." },
   { icon: ShieldCheck, title: "As mesmas regras do app", desc: "Papéis, permissões e validações valem igual: o assistente não faz nada que a pessoa não poderia fazer no Numin." },
   { icon: Gauge, title: "Limite por hora", desc: "Até 120 lançamentos e baixas por hora em cada conexão." },
@@ -128,8 +126,9 @@ function Steps({ items }) {
 
 function Address({ className = "text-[0.95em]" }) {
   return (
-    <code className={`break-all rounded-md bg-nuvem px-1.5 py-0.5 font-mono font-semibold ${className} text-ink ring-1 ring-slate-200`}>
-      {MCP_URL}
+    <code className={`rounded-md bg-nuvem px-1.5 py-0.5 font-mono font-semibold ${className} text-ink ring-1 ring-slate-200`}>
+      {/* Quebra só depois das barras, nunca no meio de "mcp" */}
+      https://<wbr />api.numin.com.br/<wbr />mcp
     </code>
   );
 }
@@ -230,7 +229,7 @@ export default function ConexaoMcpPage() {
                   </>,
                   <>
                     Dê o nome <span className={strong}>Numin</span> e cole o endereço:
-                    <span className="mt-1.5 block"><Address className="text-sm" /></span>
+                    <span className="mt-1.5 block"><Address className="text-xs sm:text-sm" /></span>
                   </>,
                   <>
                     Clique em <span className={strong}>Adicionar</span> e depois em <span className={strong}>Conectar</span>.
@@ -250,7 +249,7 @@ export default function ConexaoMcpPage() {
                   <>Nas configurações do ChatGPT, adicione um conector personalizado.</>,
                   <>
                     Use o nome <span className={strong}>Numin</span> e o endereço:
-                    <span className="mt-1.5 block"><Address className="text-sm" /></span>
+                    <span className="mt-1.5 block"><Address className="text-xs sm:text-sm" /></span>
                   </>,
                   <>Conclua a conexão para abrir a autorização do Numin.</>,
                 ]}
@@ -265,7 +264,7 @@ export default function ConexaoMcpPage() {
             <h3 className="text-xl font-bold tracking-tight text-ink">Depois, autorize no Numin</h3>
             <Steps
               items={[
-                <>A página do Numin abre. Entre com o seu e-mail e a sua senha.</>,
+                <>A página do Numin abre. Se pedir, entre com o seu e-mail e a sua senha do Numin.</>,
                 <>Escolha a empresa que o assistente vai acessar.</>,
                 <>
                   Escolha o acesso: <span className={strong}>Só consultar</span> ou{" "}
