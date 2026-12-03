@@ -57,7 +57,8 @@ export default function Pricing() {
               <p className="mt-3 text-sm text-muted">{p.tagline}</p>
               <ul className="mb-6 mt-6 space-y-3">
                 {p.features.map((f) => {
-                  // Item pode ser texto ou { text, soon } para recurso ainda não lançado.
+                  // Item pode ser texto ou { text, soon, href }: soon marca recurso ainda não
+                  // lançado; href leva à página do recurso.
                   const text = typeof f === "string" ? f : f.text;
                   return (
                     <li key={text} className="flex items-start gap-3 text-sm">
@@ -65,7 +66,13 @@ export default function Pricing() {
                         <Check size={13} strokeWidth={3} />
                       </span>
                       <span className="text-ink-700">
-                        {text}
+                        {f.href ? (
+                          <a href={f.href} className="underline decoration-brand-300 underline-offset-2 hover:text-brand-700">
+                            {text}
+                          </a>
+                        ) : (
+                          text
+                        )}
                         {f.soon && (
                           <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">Em breve</span>
                         )}

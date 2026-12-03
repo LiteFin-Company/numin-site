@@ -256,6 +256,10 @@ const SECTIONS = [
             Chaves de API: nome, prefixo, nível de permissão, validade e data do último uso. A chave completa é
             mostrada uma única vez, na criação, e depois guardamos apenas o seu hash.
           </li>
+          <li>
+            Conexões via MCP: o aplicativo conectado, a pessoa que autorizou, a organização, o acesso concedido (só
+            consultar, ou consultar e lançar), as datas da conexão e do último uso e o número de chamadas.
+          </li>
         </List>
         <H3>Cobrança da assinatura</H3>
         <p>
@@ -373,6 +377,15 @@ const SECTIONS = [
             Com os sistemas que o cliente conecta pela API pública, usando as chaves de API que ele mesmo cria. Esse
             envio é decidido e controlado pelo cliente.
           </li>
+          <li>
+            Com o assistente de IA que o cliente conectar pela Conexão via MCP (por exemplo, o Claude, da Anthropic, ou
+            o ChatGPT, da OpenAI). A conexão é opcional e feita por uma pessoa da empresa, que escolhe a organização e o
+            acesso (só consultar, ou consultar e lançar). A partir daí, os dados que o assistente pede — saldos,
+            lançamentos, contatos e cadastros daquela organização — são enviados ao provedor do assistente, que os trata
+            sob os próprios termos e política de privacidade; a relação com esse provedor é do cliente. O que o
+            assistente lança fica no histórico com a indicação de que veio pela conexão. A conexão pode ser desfeita a
+            qualquer momento em Configurações › Integrações.
+          </li>
           <li>Com o processador de pagamentos da assinatura, apenas os dados necessários para a cobrança.</li>
           <li>
             Com autoridades públicas, quando houver obrigação legal ou ordem judicial, limitado ao que for exigido.
@@ -404,6 +417,10 @@ const SECTIONS = [
           contratuais aprovadas pela Autoridade Nacional de Proteção de Dados (Resolução CD/ANPD nº 19/2024) ou de
           outro mecanismo que a lei admita, e com fornecedores que adotam medidas de segurança compatíveis com as
           descritas nesta Política.
+        </p>
+        <p>
+          Quando o cliente usa a Conexão via MCP, o provedor do assistente de IA conectado pode tratar os dados fora do
+          Brasil, sob os termos dele.
         </p>
       </>
     ),

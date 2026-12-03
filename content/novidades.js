@@ -5,6 +5,13 @@
 // `source` não aparece na página; é a referência para manter isto verdadeiro.
 export const NOVIDADES = [
   {
+    date: "2026-12-03",
+    title: "Conexão via MCP com o Claude e o ChatGPT",
+    what: "Conecte o Numin ao Claude ou ao ChatGPT e pergunte pelo resumo do dia, pelos saldos e pelas contas a vencer. Com o acesso “Consultar e lançar”, o assistente também cria receitas e despesas e dá baixa. Quem conecta escolhe a empresa e o acesso, e pode desconectar em Configurações › Integrações. Nos planos Profissional e Avançado.",
+    why: "Você consulta e lança o financeiro conversando, sem abrir o app, e o que o assistente lança fica no histórico.",
+    source: "plano conexão MCP, lotes 1 e 2; backend #186 e #187, frontend #111 e #112",
+  },
+  {
     date: "2026-11-17",
     title: "Saldo de hoje separado do que está agendado",
     what: "No extrato da conta, pagamentos e transferências com data futura ganham o selo \"Agendado\", e os totais mostram o saldo de hoje e o saldo previsto no fim do período.",
