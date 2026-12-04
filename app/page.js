@@ -9,8 +9,9 @@ import FeatureList from "@/components/FeatureList";
 import PartnerForm from "@/components/PartnerForm";
 import {
   SITE, SECURITY, PLANS, FAQ, BANK_INTEGRATIONS, OFX_FALLBACK, FOUNDER_OFFER, FOUNDERS,
-  TRUST_LINE,
+  TRUST_LINE, FEATURES,
 } from "@/lib/site";
+import { ORG_ID, WEBSITE_ID, SAME_AS, jsonLdHtml } from "@/lib/seo";
 import { COMPANY } from "@/lib/empresa";
 
 export const metadata = {
@@ -25,11 +26,23 @@ const JSON_LD = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${SITE.url}/#organizacao`,
+      "@id": ORG_ID,
       name: SITE.name,
       url: SITE.url,
       logo: `${SITE.url}/apple-icon.png`,
       email: SITE.email,
+      description: "Sistema de controle financeiro simples para pequenas empresas de serviço no Brasil.",
+      slogan: SITE.signature,
+      areaServed: { "@type": "Country", name: "Brasil" },
+      sameAs: SAME_AS,
+    },
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      name: SITE.name,
+      url: SITE.url,
+      inLanguage: "pt-BR",
+      publisher: { "@id": ORG_ID },
     },
     {
       "@type": "SoftwareApplication",
@@ -38,9 +51,25 @@ const JSON_LD = {
       operatingSystem: "Web",
       url: SITE.url,
       description:
-        "Controle financeiro para empresas: contas a pagar e a receber, cartão de crédito, conciliação bancária, fluxo de caixa e DRE em um só lugar.",
-      publisher: { "@id": `${SITE.url}/#organizacao` },
-      offers: PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: toPrice(p.price), priceCurrency: "BRL" })),
+        "Controle financeiro para pequenas empresas de serviço: contas a pagar e a receber, cartão de crédito, conciliação bancária com integração ao Banco Inter, Sicoob e Banco do Brasil (ou extrato OFX de qualquer banco), fluxo de caixa e DRE em um só lugar.",
+      inLanguage: "pt-BR",
+      audience: { "@type": "BusinessAudience", audienceType: "Pequenas empresas de serviço" },
+      featureList: FEATURES.map((f) => f.label),
+      publisher: { "@id": ORG_ID },
+      offers: PLANS.map((p) => ({
+        "@type": "Offer",
+        name: p.name,
+        price: toPrice(p.price),
+        priceCurrency: "BRL",
+        url: `${SITE.url}/#precos`,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: toPrice(p.price),
+          priceCurrency: "BRL",
+          billingDuration: "P1M",
+          unitText: "mês",
+        },
+      })),
     },
     {
       "@type": "FAQPage",
@@ -82,7 +111,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={jsonLdHtml(JSON_LD)}
       />
 
       <Hero />

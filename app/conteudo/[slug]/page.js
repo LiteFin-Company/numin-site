@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import PostCover from "@/components/PostCover";
 import { SITE } from "@/lib/site";
+import { articleLd, breadcrumbLd, jsonLdHtml } from "@/lib/seo";
 import { getAllPosts, getPost, getPostSlugs, formatPostDate } from "@/lib/posts";
 
 // Só existem as páginas geradas no build: slug desconhecido é 404.
@@ -44,22 +45,23 @@ export default async function PostPage({ params }) {
     .filter((p) => p.href !== post.href)
     .slice(0, 2);
 
+  // Artigo + trilha (lib/seo.js); a organização é descrita por completo na home.
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    url: `${SITE.url}${post.href}`,
-    publisher: { "@type": "Organization", name: "Numin", url: SITE.url },
-    ...(post.cover ? { image: `${SITE.url}${post.cover}` } : {}),
+    "@graph": [
+      {
+        ...articleLd({ href: post.href, title: post.title, description: post.description, date: post.date, type: "BlogPosting" }),
+        ...(post.cover ? { image: `${SITE.url}${post.cover}` } : {}),
+      },
+      breadcrumbLd({ href: post.href, title: post.title }),
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={jsonLdHtml(jsonLd)}
       />
 
       <article className="container-x max-w-3xl pt-28 pb-20">

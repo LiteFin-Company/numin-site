@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
+import { guideLd, jsonLdHtml } from "@/lib/seo";
 
 const SLUG = "/fluxo-de-caixa";
 const TITLE = "Fluxo de caixa: como fazer e acompanhar previsto x realizado";
@@ -55,15 +56,8 @@ const RELATED = [
   },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
+// Artigo + trilha + perguntas frequentes (lib/seo.js). A data é a da publicação do guia.
+const jsonLd = guideLd({ href: SLUG, title: TITLE, description: DESCRIPTION, date: "2026-09-11", faqs: FAQS });
 
 const h2 = "mt-14 text-2xl font-bold tracking-tight text-ink md:text-3xl";
 const p = "mt-4 text-lg leading-relaxed text-ink-700";
@@ -73,7 +67,7 @@ export default function FluxoDeCaixaPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={jsonLdHtml(jsonLd)}
       />
 
       <article className="container-x max-w-3xl pt-28 pb-20">
