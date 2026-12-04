@@ -16,7 +16,7 @@ const archivo = Archivo({
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Numin — Controle financeiro para sua empresa",
+    default: "Numin — Controle financeiro para empresas de serviço",
     template: "%s — Numin",
   },
   description:
@@ -35,13 +35,13 @@ export const metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "Numin",
-    title: "Numin — Controle financeiro para sua empresa",
+    title: "Numin — Controle financeiro para empresas de serviço",
     description:
       "Contas a pagar e a receber, cartão de crédito, conciliação bancária, fluxo de caixa e DRE da sua empresa num só lugar.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Numin — Controle financeiro para sua empresa",
+    title: "Numin — Controle financeiro para empresas de serviço",
     description:
       "Contas a pagar e a receber, cartão de crédito, conciliação bancária, fluxo de caixa e DRE da sua empresa num só lugar.",
   },
