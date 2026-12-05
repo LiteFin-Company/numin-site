@@ -1,4 +1,4 @@
-import { SITE, CONTENT_PAGES, LEGAL_PAGES, FOOTER_PRODUCT } from "@/lib/site";
+import { SITE, CONTENT_PAGES, LEGAL_PAGES, FOOTER_PRODUCT, FEATURE_PAGES } from "@/lib/site";
 import { COMPANY } from "@/lib/empresa";
 
 // Campos da empresa ainda não preenchidos vêm como "[A PREENCHER: …]" e não
@@ -30,7 +30,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="text-white/85">
-      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.15fr_1fr_1fr]">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/numin-horizontal-branco.svg" alt="Numin" className="h-11 w-auto" />
@@ -43,6 +43,7 @@ export default function Footer() {
         </div>
 
         <FooterColumn title="Produto" links={FOOTER_PRODUCT} />
+        <FooterColumn title="Recursos" links={FEATURE_PAGES} />
         <FooterColumn title="Conteúdo" links={CONTENT_PAGES} />
         <FooterColumn
           title="Empresa"
