@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import PostCover from "@/components/PostCover";
 import { SITE } from "@/lib/site";
-import { articleLd, breadcrumbLd, jsonLdHtml } from "@/lib/seo";
+import { articleLd, breadcrumbLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 import { getAllPosts, getPost, getPostSlugs, formatPostDate } from "@/lib/posts";
 
 // Só existem as páginas geradas no build: slug desconhecido é 404.
@@ -19,21 +19,14 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
+    href: post.href,
     title: post.title,
     description: post.description,
-    alternates: { canonical: post.href },
-    openGraph: {
-      type: "article",
-      locale: "pt_BR",
-      siteName: "Numin",
-      title: post.title,
-      description: post.description,
-      url: post.href,
-      publishedTime: post.date,
-      ...(post.cover ? { images: [{ url: post.cover, alt: post.coverAlt }] } : {}),
-    },
-  };
+    type: "article",
+    images: post.cover ? [{ url: post.cover, alt: post.coverAlt }] : undefined,
+    openGraph: { publishedTime: post.date },
+  });
 }
 
 export default async function PostPage({ params }) {

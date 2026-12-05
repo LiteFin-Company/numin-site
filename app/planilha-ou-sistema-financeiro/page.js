@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: "Qual a principal diferença entre planilha e sistema financeiro?",
-    a: "Na planilha, tudo depende de quem digita e das fórmulas. No sistema, as regras já estão prontas: o extrato é comparado com os lançamentos, a compra no cartão vai para a fatura certa, o previsto e o realizado se separam sozinhos e cada mudança fica registrada.",
+    a: "Na planilha, tudo depende de quem digita e das fórmulas. No sistema, as regras já estão prontas: o extrato é comparado com as baixas registradas, a compra no cartão vai para a fatura certa, o previsto e o realizado ficam separados e cada mudança fica registrada.",
   },
   {
     q: "Consigo voltar os meus dados para uma planilha?",
@@ -34,7 +34,7 @@ const FAQS = [
   },
   {
     q: "O contador consegue acessar sem mexer em nada?",
-    a: "Sim. Convide o contador como visualizador: ele vê tudo e não altera nada. Isso é difícil de garantir numa planilha compartilhada.",
+    a: "Sim. No Numin, o contador entra como visualizador: vê os números e os relatórios, sem alterar nada.",
   },
   {
     q: "Quanto custa trocar a planilha pelo Numin?",
@@ -61,12 +61,12 @@ export default function PlanilhaOuSistemaFinanceiroPage() {
       highlightsTitle="O que a planilha não faz sozinha"
       highlightsIntro="Cada item abaixo dá para fazer numa planilha, à mão. No Numin, ele já vem pronto."
       highlights={[
-        { icon: RefreshCcw, title: "Conferir o banco", desc: "O extrato entra por OFX ou direto do Banco Inter, do Sicoob ou do Banco do Brasil, e o Numin sugere a correspondência de cada transação." },
+        { icon: RefreshCcw, title: "Conferir o banco", desc: "O extrato entra por OFX ou direto do Banco Inter, do Sicoob ou do Banco do Brasil, e o Numin sugere a correspondência com as baixas já registradas." },
         { icon: CreditCard, title: "Separar a fatura do cartão", desc: "Cada compra cai na fatura certa pela data e pelo fechamento do cartão, com parcelas e estornos." },
         { icon: LineChart, title: "Previsto e realizado", desc: "Fluxo de caixa mês a mês e DRE gerencial com previsto, realizado e variação, sem fórmula para manter." },
-        { icon: History, title: "Histórico de cada mudança", desc: "Pagamentos, faturas, conciliação e lançamentos ficam registrados com quem mudou, quando, o valor de antes e o de depois." },
+        { icon: History, title: "Histórico de cada mudança", desc: "Lançamentos, baixas, faturas e conciliação ficam registrados com quem fez e quando; nas edições, com o valor de antes e o de depois." },
         { icon: Users, title: "Equipe no seu papel", desc: "Administrador, membro ou visualizador: cada pessoa acessa só o que deve." },
-        { icon: Eye, title: "Contador sem risco", desc: "O contador entra como visualizador: vê tudo e não altera nada." },
+        { icon: Eye, title: "Contador sem risco", desc: "O contador entra como visualizador: vê os números e os relatórios, sem alterar nada." },
       ]}
       stepsTitle="Como sair da planilha para o Numin"
       stepsIntro="Comece pelo que está em aberto. O histórico antigo pode continuar na planilha."

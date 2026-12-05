@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
 import { SITE, TRUST_LINE, FEATURE_PAGES } from "@/lib/site";
-import { featurePageLd, jsonLdHtml } from "@/lib/seo";
+import { featurePageLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 
 // Molde das páginas de funcionalidade (SEO, fase 2, lote A): termo buscado no
 // H1, frase-definição citável logo abaixo, destaques, "Como funciona no Numin"
@@ -15,12 +15,7 @@ import { featurePageLd, jsonLdHtml } from "@/lib/seo";
 
 /** Metadata padrão de uma página de funcionalidade. */
 export function featureMetadata({ href, title, description }) {
-  return {
-    title,
-    description,
-    alternates: { canonical: href },
-    openGraph: { type: "website", locale: "pt_BR", siteName: SITE.name, title, description, url: href },
-  };
+  return pageMetadata({ href, title, description });
 }
 
 function Steps({ items }) {
@@ -193,7 +188,7 @@ export default function FeaturePage({
             </div>
             <p className="mt-6 text-muted">
               Quer saber quanto custa?{" "}
-              <Link href="/#precos" className="font-semibold text-brand-700 hover:text-brand-800">
+              <Link href="/#precos" className="font-semibold text-brand-600 hover:text-brand-700">
                 Veja os planos do Numin
               </Link>
               .

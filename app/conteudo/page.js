@@ -4,17 +4,13 @@ import { Clock } from "lucide-react";
 import Footer from "@/components/Footer";
 import PostCover from "@/components/PostCover";
 import { getAllPosts, formatPostDate } from "@/lib/posts";
+import { pageMetadata } from "@/lib/seo";
 
 const TITLE = "Conteúdo sobre gestão financeira para empresas";
 const DESCRIPTION =
   "Guias e artigos do Numin sobre conciliação bancária, fluxo de caixa, DRE e o dia a dia do financeiro de pequenas empresas.";
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/conteudo" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Numin", title: TITLE, description: DESCRIPTION, url: "/conteudo" },
-};
+export const metadata = pageMetadata({ href: "/conteudo", title: TITLE, description: DESCRIPTION });
 
 export default function ConteudoPage() {
   const posts = getAllPosts();

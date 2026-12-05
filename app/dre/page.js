@@ -3,26 +3,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
-import { guideLd, jsonLdHtml } from "@/lib/seo";
+import { guideLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 
 const SLUG = "/dre";
 const TITLE = "DRE: o que é e como fazer o demonstrativo de resultado";
 const DESCRIPTION =
   "Entenda o que é a DRE (Demonstrativo de Resultado do Exercício), como montar uma DRE gerencial para pequenas empresas e como usá-la para decidir.";
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: SLUG },
-  openGraph: {
-    type: "article",
-    locale: "pt_BR",
-    siteName: "Numin",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: SLUG,
-  },
-};
+export const metadata = pageMetadata({ href: SLUG, title: TITLE, description: DESCRIPTION, type: "article" });
 
 const FAQS = [
   {

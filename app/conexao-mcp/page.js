@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
 import { SITE, TRUST_LINE } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 // Tudo aqui precisa ser verdade no produto, conferido em produção em 03/12/2026
 // (plano da conexão MCP, lotes 1 e 2: backend #186/#187, frontend #111/#112).
@@ -19,12 +20,7 @@ const TITLE = "Conexão via MCP com o Claude e o ChatGPT";
 const DESCRIPTION =
   "Conecte o Numin ao Claude ou ao ChatGPT e consulte saldos, contas a vencer e lançamentos conversando. Com sua permissão, o assistente também lança receitas e despesas e dá baixa.";
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/conexao-mcp" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Numin", title: TITLE, description: DESCRIPTION, url: "/conexao-mcp" },
-};
+export const metadata = pageMetadata({ href: "/conexao-mcp", title: TITLE, description: DESCRIPTION });
 
 const ACCESS = [
   {

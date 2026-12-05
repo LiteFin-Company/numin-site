@@ -14,7 +14,7 @@ import { AFTER_SYNC, goodToKnow } from "@/lib/integracoes";
 // Mudou o sistema, mude aqui.
 
 const HREF = "/integracao-sicoob";
-const TITLE = "Integração com o Sicoob para conciliar o extrato";
+const TITLE = "Integração Sicoob: extrato e conciliação";
 const DESCRIPTION =
   "Conecte a conta corrente Sicoob ao Numin pela API oficial de Conta Corrente, com o e-CNPJ da empresa, e traga o extrato para a conciliação bancária sem baixar arquivo.";
 

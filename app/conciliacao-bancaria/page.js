@@ -3,26 +3,14 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
-import { guideLd, jsonLdHtml } from "@/lib/seo";
+import { guideLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 
 const SLUG = "/conciliacao-bancaria";
 const TITLE = "Conciliação bancária: o que é e como fazer passo a passo";
 const DESCRIPTION =
   "Entenda o que é conciliação bancária, por que ela importa para a sua empresa e como fazer passo a passo, sem erros e sem perder horas no fim do mês.";
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: SLUG },
-  openGraph: {
-    type: "article",
-    locale: "pt_BR",
-    siteName: "Numin",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: SLUG,
-  },
-};
+export const metadata = pageMetadata({ href: SLUG, title: TITLE, description: DESCRIPTION, type: "article" });
 
 const FAQS = [
   {

@@ -13,7 +13,7 @@ import { AFTER_SYNC, goodToKnow } from "@/lib/integracoes";
 // lib/integracoes.js. Mudou o sistema, mude aqui.
 
 const HREF = "/integracao-banco-do-brasil";
-const TITLE = "Integração com o Banco do Brasil para conciliar o extrato";
+const TITLE = "Integração Banco do Brasil: extrato e conciliação";
 const DESCRIPTION =
   "Conecte a conta PJ do Banco do Brasil ao Numin pela API Extratos do BB, com o e-CNPJ da empresa, e traga o extrato para a conciliação bancária sem baixar arquivo.";
 
@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: "Por que o extrato chega só até ontem?",
-    a: "O Banco do Brasil entrega pela API os dias já fechados. Os lançamentos do dia corrente ainda podem mudar, então o Numin busca o extrato até ontem, e os de hoje entram na sincronização de amanhã.",
+    a: "No dia corrente, os lançamentos do Banco do Brasil ainda não estão fechados e podem mudar. Por isso o Numin busca o extrato até ontem, e os de hoje entram na sincronização do dia seguinte.",
   },
   {
     q: "A integração consegue fazer transferências ou pagamentos?",
@@ -63,7 +63,7 @@ export default function IntegracaoBancoDoBrasilPage() {
         { icon: Plug, title: "API Extratos do BB", desc: "A conexão usa a API oficial de extratos do Banco do Brasil, com a aplicação da sua empresa no Portal Developers BB." },
         { icon: BadgeCheck, title: "e-CNPJ da empresa", desc: "O mesmo certificado A1 cadastrado na aplicação do portal, em .pfx com senha ou em .crt e .key." },
         { icon: ShieldCheck, title: "Só consulta", desc: "A integração usa só a permissão de consulta de extrato. Não movimenta dinheiro." },
-        { icon: CalendarClock, title: "Dias fechados", desc: "O extrato vem até ontem e só com lançamentos efetivados, para nada entrar duas vezes." },
+        { icon: CalendarClock, title: "Até ontem", desc: "No dia corrente os lançamentos do BB ainda podem mudar: o extrato vem até ontem e só com lançamentos efetivados." },
         { icon: RefreshCcw, title: "Extrato com um clique", desc: "Clique em Sincronizar e as transações novas entram na conciliação, sem arquivo." },
         { icon: CalendarCheck, title: "Sem lançamento em dobro", desc: "A data de início sugerida é o dia seguinte ao último OFX importado. O que já está no Numin não entra de novo." },
       ]}

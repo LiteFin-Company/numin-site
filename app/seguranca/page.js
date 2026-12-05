@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
 import { SITE, TRUST_LINE } from "@/lib/site";
 import { COMPANY } from "@/lib/empresa";
+import { pageMetadata } from "@/lib/seo";
 
 // Tudo aqui precisa ser verdade no produto, conferido no código em 18/11/2026:
 // backend/auth.py e routes/auth.py (bcrypt, cookie, papéis, tentativas e código
@@ -22,12 +23,7 @@ const TITLE = "Segurança e privacidade";
 const DESCRIPTION =
   "Como o Numin protege o dinheiro e os dados da sua empresa: valores exatos, auditoria de cada mudança, empresas isoladas, banco sem senha, acesso protegido e LGPD.";
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/seguranca" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Numin", title: TITLE, description: DESCRIPTION, url: "/seguranca" },
-};
+export const metadata = pageMetadata({ href: "/seguranca", title: TITLE, description: DESCRIPTION });
 
 // Os fatos do topo: curtos, cada um detalhado numa seção abaixo.
 const FACTS = [

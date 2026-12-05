@@ -3,26 +3,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
-import { guideLd, jsonLdHtml } from "@/lib/seo";
+import { guideLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 
 const SLUG = "/fluxo-de-caixa";
 const TITLE = "Fluxo de caixa: como fazer e acompanhar previsto x realizado";
 const DESCRIPTION =
   "Aprenda a fazer o fluxo de caixa da sua empresa, comparar previsto x realizado e antecipar faltas de dinheiro — e por que a planilha deixa de dar conta.";
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: SLUG },
-  openGraph: {
-    type: "article",
-    locale: "pt_BR",
-    siteName: "Numin",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: SLUG,
-  },
-};
+export const metadata = pageMetadata({ href: SLUG, title: TITLE, description: DESCRIPTION, type: "article" });
 
 const FAQS = [
   {

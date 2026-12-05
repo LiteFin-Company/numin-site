@@ -48,7 +48,7 @@ export default function ContasAPagarEReceberPage() {
       eyebrow="Contas a pagar e receber"
       h1="Controle de contas a pagar e receber"
       definition="Controle de contas a pagar e receber é o registro de tudo o que a empresa tem para pagar e para receber, com valor, vencimento e situação de cada conta. No Numin, pequenas empresas de serviço lançam despesas e receitas com parcelas ou recorrência, dão baixa total ou parcial e veem na hora o que está em aberto ou atrasado."
-      intro="Sem conta esquecida, sem cliente cobrado duas vezes e sem descobrir no fim do mês que o caixa não fecha."
+      intro="Sem conta esquecida e sem descobrir no fim do mês que o caixa não fecha."
       image={{
         src: "/funcionalidades/pagar.webp",
         alt: "Lista de despesas do mês no Numin com vencimentos, valores e status de cada conta",

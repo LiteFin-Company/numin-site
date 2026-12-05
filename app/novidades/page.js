@@ -2,16 +2,12 @@ import { ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import { SITE, TRUST_LINE } from "@/lib/site";
 import { NOVIDADES } from "@/content/novidades";
+import { pageMetadata } from "@/lib/seo";
 
 const TITLE = "Novidades";
 const DESCRIPTION = "O que mudou no Numin: cada entrega do produto, mais recente primeiro, com o que mudou e por que importa.";
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/novidades" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Numin", title: TITLE, description: DESCRIPTION, url: "/novidades" },
-};
+export const metadata = pageMetadata({ href: "/novidades", title: TITLE, description: DESCRIPTION });
 
 // "2026-11-17" -> "17 de novembro de 2026", sem depender do fuso de quem gera a página.
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];

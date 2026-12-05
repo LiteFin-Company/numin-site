@@ -12,7 +12,7 @@ import { AFTER_SYNC, goodToKnow } from "@/lib/integracoes";
 // Mudou o sistema, mude aqui.
 
 const HREF = "/integracao-banco-inter";
-const TITLE = "Integração com o Banco Inter para conciliar o extrato";
+const TITLE = "Integração Banco Inter: extrato e conciliação";
 const DESCRIPTION =
   "Conecte a conta PJ do Banco Inter ao Numin pela API oficial do banco e traga o extrato para a conciliação bancária sem baixar arquivo. Veja o que é preciso e como funciona.";
 
@@ -28,7 +28,7 @@ const FAQS = [
     a: "No Internet Banking do Inter Empresas, em Soluções para sua empresa, Nova integração. Dê um nome, marque a permissão de consultar extrato e saldo e baixe o arquivo com o certificado (.crt) e a chave privada (.key). O Inter mostra também o Client ID e o Client Secret.",
   },
   {
-    q: "O extrato chega sozinho?",
+    q: "Como o extrato chega ao Numin?",
     a: "Ele chega quando alguém da empresa clica em Sincronizar, na conta ou na conciliação. Na hora, o Numin busca no Inter as transações novas desde a última sincronização.",
   },
   {
@@ -64,9 +64,9 @@ export default function IntegracaoBancoInterPage() {
         { icon: RefreshCcw, title: "Extrato com um clique", desc: "Clique em Sincronizar e as transações novas entram na conciliação, sem arquivo." },
         { icon: CalendarCheck, title: "Sem lançamento em dobro", desc: "A data de início sugerida é o dia seguinte ao último OFX importado. O que já está no Numin não entra de novo." },
         { icon: BellRing, title: "Aviso do certificado", desc: "O Numin mostra quando o certificado do Inter vence e avisa 30 dias antes." },
-        { icon: ShieldCheck, title: "Credenciais cifradas", desc: "Client Secret, certificado e chave ficam guardados cifrados e não aparecem de novo na tela." },
+        { icon: ShieldCheck, title: "Credenciais cifradas", desc: "Client Secret, certificado e chave privada ficam guardados cifrados e não aparecem de novo na tela." },
       ]}
-      stepsIntro="Leva poucos minutos, entre o Inter Empresas e o Numin."
+      stepsIntro="Uma parte é feita no Inter Empresas, outra no Numin."
       steps={[
         <>Tenha a conta corrente do Banco Inter cadastrada no Numin, com o banco Inter escolhido na conta.</>,
         <>No Internet Banking do Inter Empresas, abra Soluções para sua empresa, Nova integração. Dê um nome (por exemplo, Numin), marque a permissão de consultar extrato e saldo e baixe o arquivo com o certificado (.crt) e a chave privada (.key).</>,
