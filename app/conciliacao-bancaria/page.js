@@ -209,20 +209,10 @@ export default function ConciliacaoBancariaPage() {
 
         <figure className="mt-10">
           <div className="overflow-hidden rounded-panel border border-slate-200 bg-white shadow-float">
-            <div className="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50 px-3 py-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <div className="ml-2 flex-1">
-                <div className="mx-auto w-fit rounded border border-slate-200 bg-white px-2.5 py-0.5 text-[10px] text-slate-400">
-                  app.numin.com.br
-                </div>
-              </div>
-            </div>
             <Image
-              src="/feat-conciliacao.webp"
+              src="/funcionalidades/conciliacao.webp"
               width={1600}
-              height={790}
+              height={1163}
               sizes="(min-width: 768px) 720px, calc(100vw - 48px)"
               alt="Tela de conciliação do Numin com o progresso do mês, transações do extrato pendentes e sugestões de lançamento de alta confiança para confirmar"
               className="block h-auto w-full"

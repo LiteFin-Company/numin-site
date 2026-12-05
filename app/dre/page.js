@@ -212,20 +212,10 @@ export default function DrePage() {
 
         <figure className="mt-10">
           <div className="overflow-hidden rounded-panel border border-slate-200 bg-white shadow-float">
-            <div className="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50 px-3 py-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <div className="ml-2 flex-1">
-                <div className="mx-auto w-fit rounded border border-slate-200 bg-white px-2.5 py-0.5 text-[10px] text-slate-400">
-                  app.numin.com.br
-                </div>
-              </div>
-            </div>
             <Image
-              src="/feat-relatorios.webp"
+              src="/funcionalidades/relatorios.webp"
               width={1600}
-              height={790}
+              height={1162}
               sizes="(min-width: 768px) 720px, calc(100vw - 48px)"
               alt="DRE no Numin com receitas e despesas por categoria, colunas de previsto, realizado, variação em reais e em percentual e análise vertical"
               className="block h-auto w-full"
