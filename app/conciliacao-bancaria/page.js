@@ -193,10 +193,11 @@ export default function ConciliacaoBancariaPage() {
         <h2 className={h2}>Como o Numin ajuda na conciliação bancária</h2>
         <p className={p}>
           No Numin, você baixa o extrato em OFX no seu banco e importa na conta correspondente, sem
-          informar senha de banco. A partir daí, o sistema compara cada transação com os lançamentos
-          em aberto e sugere as correspondências. As sugestões de confiança alta e média podem ser
-          confirmadas em lote, com um clique; em qualquer uma delas você pode trocar o lançamento
-          sugerido ou ignorar a transação.
+          informar senha de banco. A partir daí, o sistema compara cada transação com as baixas e as
+          transferências já registradas na conta (mesmo valor, data próxima) e sugere as
+          correspondências. As sugestões de confiança alta e média podem ser confirmadas em lote, com
+          um clique; em qualquer uma delas você pode trocar o lançamento sugerido ou ignorar a
+          transação. Um lançamento ainda em aberto pode ser escolhido à mão e recebe a baixa na hora.
         </p>
         <p className={p}>
           Transações que ainda não têm lançamento, como tarifas, podem virar lançamentos direto do
