@@ -3,26 +3,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
-import { guideLd, jsonLdHtml } from "@/lib/seo";
+import { guideLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 
 const SLUG = "/fluxo-de-caixa";
 const TITLE = "Fluxo de caixa: como fazer e acompanhar previsto x realizado";
 const DESCRIPTION =
   "Aprenda a fazer o fluxo de caixa da sua empresa, comparar previsto x realizado e antecipar faltas de dinheiro — e por que a planilha deixa de dar conta.";
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: SLUG },
-  openGraph: {
-    type: "article",
-    locale: "pt_BR",
-    siteName: "Numin",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: SLUG,
-  },
-};
+export const metadata = pageMetadata({ href: SLUG, title: TITLE, description: DESCRIPTION, type: "article" });
 
 const FAQS = [
   {
@@ -215,22 +203,12 @@ export default function FluxoDeCaixaPage() {
 
         <figure className="mt-10">
           <div className="overflow-hidden rounded-panel border border-slate-200 bg-white shadow-float">
-            <div className="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50 px-3 py-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <div className="ml-2 flex-1">
-                <div className="mx-auto w-fit rounded border border-slate-200 bg-white px-2.5 py-0.5 text-[10px] text-slate-400">
-                  app.numin.com.br
-                </div>
-              </div>
-            </div>
             <Image
-              src="/feat-fluxo.webp"
+              src="/funcionalidades/fluxo.webp"
               width={1600}
-              height={790}
+              height={1162}
               sizes="(min-width: 768px) 720px, calc(100vw - 48px)"
-              alt="Fluxo de caixa do Numin com receitas e despesas por categoria mês a mês, mostrando valores realizados e previstos e o total de cada linha"
+              alt="Fluxo de caixa do Numin com entradas e saídas previstas e realizadas do ano, saldo previsto e realizado e o gráfico da evolução mensal"
               className="block h-auto w-full"
             />
           </div>

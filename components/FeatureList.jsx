@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { FEATURES } from "@/lib/site";
 
 // Funcionalidades: lista à esquerda; a selecionada mostra título, texto e o
@@ -41,6 +43,11 @@ export default function FeatureList() {
       <div id="func-panel" role="tabpanel" aria-labelledby={`func-tab-${active}`} className="self-start overflow-hidden rounded-3xl bg-white p-6 md:p-8">
         <h3 className="text-xl font-bold tracking-tight text-ink md:text-2xl">{f.title}</h3>
         <p className="mt-3 leading-relaxed text-muted">{f.desc}</p>
+        {f.href && (
+          <Link href={f.href} className="mt-3 inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-800">
+            Saiba mais sobre {f.label.toLowerCase()} <ArrowRight size={16} aria-hidden />
+          </Link>
+        )}
         <div className="mx-auto mt-6 max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_50px_-28px_rgba(7,16,31,0.45)]">
           {FEATURES.map((item, i) => (
             <Image

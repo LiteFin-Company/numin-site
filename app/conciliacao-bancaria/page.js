@@ -3,26 +3,14 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
-import { guideLd, jsonLdHtml } from "@/lib/seo";
+import { guideLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 
 const SLUG = "/conciliacao-bancaria";
 const TITLE = "Conciliação bancária: o que é e como fazer passo a passo";
 const DESCRIPTION =
   "Entenda o que é conciliação bancária, por que ela importa para a sua empresa e como fazer passo a passo, sem erros e sem perder horas no fim do mês.";
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: SLUG },
-  openGraph: {
-    type: "article",
-    locale: "pt_BR",
-    siteName: "Numin",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: SLUG,
-  },
-};
+export const metadata = pageMetadata({ href: SLUG, title: TITLE, description: DESCRIPTION, type: "article" });
 
 const FAQS = [
   {
@@ -205,10 +193,11 @@ export default function ConciliacaoBancariaPage() {
         <h2 className={h2}>Como o Numin ajuda na conciliação bancária</h2>
         <p className={p}>
           No Numin, você baixa o extrato em OFX no seu banco e importa na conta correspondente, sem
-          informar senha de banco. A partir daí, o sistema compara cada transação com os lançamentos
-          em aberto e sugere as correspondências. As sugestões de confiança alta e média podem ser
-          confirmadas em lote, com um clique; em qualquer uma delas você pode trocar o lançamento
-          sugerido ou ignorar a transação.
+          informar senha de banco. A partir daí, o sistema compara cada transação com as baixas e as
+          transferências já registradas na conta (mesmo valor, data próxima) e sugere as
+          correspondências. As sugestões de confiança alta e média podem ser confirmadas em lote, com
+          um clique; em qualquer uma delas você pode trocar o lançamento sugerido ou ignorar a
+          transação. Um lançamento ainda em aberto pode ser escolhido à mão e recebe a baixa na hora.
         </p>
         <p className={p}>
           Transações que ainda não têm lançamento, como tarifas, podem virar lançamentos direto do
@@ -220,20 +209,10 @@ export default function ConciliacaoBancariaPage() {
 
         <figure className="mt-10">
           <div className="overflow-hidden rounded-panel border border-slate-200 bg-white shadow-float">
-            <div className="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50 px-3 py-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-              <div className="ml-2 flex-1">
-                <div className="mx-auto w-fit rounded border border-slate-200 bg-white px-2.5 py-0.5 text-[10px] text-slate-400">
-                  app.numin.com.br
-                </div>
-              </div>
-            </div>
             <Image
-              src="/feat-conciliacao.webp"
+              src="/funcionalidades/conciliacao.webp"
               width={1600}
-              height={790}
+              height={1163}
               sizes="(min-width: 768px) 720px, calc(100vw - 48px)"
               alt="Tela de conciliação do Numin com o progresso do mês, transações do extrato pendentes e sugestões de lançamento de alta confiança para confirmar"
               className="block h-auto w-full"

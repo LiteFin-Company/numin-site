@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Check, Handshake } from "lucide-react";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
@@ -137,7 +138,7 @@ export default function Home() {
         <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal>
             <span className="eyebrow">Integrações bancárias</span>
-            <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">O extrato chega sozinho para conciliar</h2>
+            <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">O extrato do banco direto no Numin</h2>
             <p className="mt-4 text-lg text-muted">Conecte o banco da empresa e concilie sem baixar arquivo.</p>
 
             <div className="mt-8 space-y-4">
@@ -157,7 +158,14 @@ export default function Home() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-ink">Integração direta</h3>
-                  <p className="mt-0.5 text-sm text-muted">Extrato automático pela API oficial do banco.</p>
+                  <p className="mt-0.5 text-sm text-muted">Extrato direto pela API oficial do banco, com um clique.</p>
+                  <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                    {BANK_INTEGRATIONS.map((b) => (
+                      <Link key={b.href} href={b.href} className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+                        {b.name}
+                      </Link>
+                    ))}
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-5 rounded-card border border-slate-200 bg-white p-5">
