@@ -10,6 +10,9 @@ const TITLE = "Conteúdo sobre gestão financeira para empresas";
 const DESCRIPTION =
   "Guias e artigos do Numin sobre conciliação bancária, fluxo de caixa, DRE e o dia a dia do financeiro de pequenas empresas.";
 
+// Refaz a cada hora: um post agendado (date no futuro) entra sozinho no dia.
+export const revalidate = 3600;
+
 export const metadata = pageMetadata({ href: "/conteudo", title: TITLE, description: DESCRIPTION });
 
 export default function ConteudoPage() {

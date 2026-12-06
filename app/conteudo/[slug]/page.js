@@ -8,8 +8,12 @@ import { SITE } from "@/lib/site";
 import { articleLd, breadcrumbLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 import { getAllPosts, getPost, getPostSlugs, formatPostDate } from "@/lib/posts";
 
-// Só existem as páginas geradas no build: slug desconhecido é 404.
-export const dynamicParams = false;
+// Slugs publicados saem prontos do build. Um post agendado vira página na
+// primeira visita depois da data (antes disso, 404); slug desconhecido é 404.
+export const dynamicParams = true;
+// Refaz a cada hora: um post agendado (date no futuro) entra sozinho no dia.
+export const revalidate = 3600;
+
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));

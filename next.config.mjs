@@ -27,6 +27,11 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // As rotas de posts leem content/posts ao se refazerem (revalidate) na
+  // Vercel; os arquivos precisam ir junto com as funções.
+  outputFileTracingIncludes: {
+    "/**": ["./content/posts/*.md"],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

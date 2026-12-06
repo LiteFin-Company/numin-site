@@ -6,8 +6,9 @@ import { NOVIDADES } from "@/content/novidades";
 
 // /llms.txt: resumo do site em Markdown para assistentes de IA e buscadores
 // (formato proposto em https://llmstxt.org). Gerado no build a partir de
-// lib/site.js, para nunca divergir do que a home mostra.
-export const dynamic = "force-static";
+// lib/site.js, para nunca divergir do que a home mostra. Refaz a cada hora para
+// um post agendado entrar no dia da publicação.
+export const revalidate = 3600;
 
 const feature = (t) => (typeof t === "string" ? t : t.text);
 
