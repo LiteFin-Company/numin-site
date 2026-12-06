@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Mail, Sparkles, MonitorSmartphone, Plug } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { ArrowRight, BookOpen, Mail, Rocket, MonitorSmartphone, Plug } from "lucide-react";
+import { SITE, TRUST_LINE_SEM_PRAZO } from "@/lib/site";
 import { getAllPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -26,21 +26,22 @@ const comUtm = (href, campanha) => {
 };
 
 export default function LinksPage() {
+  // O post mais recente do blog (guia ou novidade), já respeitando a data.
   const guia = getAllPosts()[0];
 
   const links = [
     {
       href: comUtm(SITE.signupUrl, "teste-gratis"),
-      icon: Sparkles,
+      icon: Rocket,
       title: `Testar ${SITE.trialDays} dias grátis`,
-      text: "Sem cartão · cancele quando quiser",
+      text: TRUST_LINE_SEM_PRAZO,
       destaque: true,
     },
     {
       href: comUtm("/", "site"),
       icon: MonitorSmartphone,
       title: "Conheça o Numin",
-      text: "Controle financeiro para empresas de serviço",
+      text: "Controle financeiro para empresas de serviços",
     },
     {
       href: comUtm("/conteudo", "guias"),
@@ -65,8 +66,8 @@ export default function LinksPage() {
   return (
     <div className="container-x max-w-md pt-28 pb-16">
       <header className="text-center">
-        <h1 className="font-display text-2xl font-bold text-ink">{SITE.name}</h1>
-        <p className="mt-1 text-sm text-muted">{SITE.tagline}</p>
+        <h1 className="font-display text-2xl font-bold text-ink">Links do {SITE.name}</h1>
+        <p className="mt-1 text-sm text-muted">{SITE.signature}</p>
       </header>
 
       {guia && (
@@ -74,7 +75,7 @@ export default function LinksPage() {
           href={comUtm(guia.href, "guia-recente")}
           className="group mt-8 block rounded-2xl bg-brand-600 p-5 text-white shadow-raised transition hover:bg-brand-700"
         >
-          <span className="text-xs font-semibold uppercase tracking-wide text-white/75">Guia mais recente</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-white/75">Mais recente no blog</span>
           <span className="mt-2 flex items-start justify-between gap-3">
             <span className="font-display text-lg font-bold leading-snug">{guia.title}</span>
             <ArrowRight size={20} aria-hidden className="mt-1 shrink-0 transition group-hover:translate-x-0.5" />
@@ -96,7 +97,7 @@ export default function LinksPage() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold text-ink">{title}</span>
-                <span className="block truncate text-sm text-muted">{text}</span>
+                <span className="block text-sm leading-snug text-muted">{text}</span>
               </span>
               <ArrowRight size={18} aria-hidden className="shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand-600" />
             </a>
