@@ -31,13 +31,6 @@ export default function LinksPage() {
 
   const links = [
     {
-      href: comUtm(SITE.signupUrl, "teste-gratis"),
-      icon: Rocket,
-      title: `Testar ${SITE.trialDays} dias grátis`,
-      text: TRUST_LINE_SEM_PRAZO,
-      destaque: true,
-    },
-    {
       href: comUtm("/", "site"),
       icon: MonitorSmartphone,
       title: "Conheça o Numin",
@@ -70,27 +63,40 @@ export default function LinksPage() {
         <p className="mt-1 text-sm text-muted">{SITE.signature}</p>
       </header>
 
+      {/* Destaque: o teste grátis é a conversão principal (decisão do Rafael, 06/12). */}
+      <a
+        href={comUtm(SITE.signupUrl, "teste-gratis")}
+        className="group mt-8 flex items-center gap-4 rounded-2xl bg-brand-600 p-5 text-white shadow-raised transition hover:bg-brand-700"
+      >
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15">
+          <Rocket size={22} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-lg font-bold leading-snug">Testar {SITE.trialDays} dias grátis</span>
+          <span className="block text-sm leading-snug text-white/85">{TRUST_LINE_SEM_PRAZO}</span>
+        </span>
+        <ArrowRight size={20} aria-hidden className="shrink-0 transition group-hover:translate-x-0.5" />
+      </a>
+
       {guia && (
         <Link
           href={comUtm(guia.href, "guia-recente")}
-          className="group mt-8 block rounded-2xl bg-brand-600 p-5 text-white shadow-raised transition hover:bg-brand-700"
+          className="group mt-3 block rounded-2xl border border-brand-300 bg-brand-50 p-4 transition hover:-translate-y-0.5 hover:shadow-raised"
         >
-          <span className="text-xs font-semibold uppercase tracking-wide text-white/75">Mais recente no blog</span>
-          <span className="mt-2 flex items-start justify-between gap-3">
-            <span className="font-display text-lg font-bold leading-snug">{guia.title}</span>
-            <ArrowRight size={20} aria-hidden className="mt-1 shrink-0 transition group-hover:translate-x-0.5" />
+          <span className="text-xs font-semibold uppercase tracking-wide text-brand-700">Mais recente no blog</span>
+          <span className="mt-1 flex items-start justify-between gap-3">
+            <span className="font-semibold leading-snug text-ink">{guia.title}</span>
+            <ArrowRight size={18} aria-hidden className="mt-0.5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand-600" />
           </span>
         </Link>
       )}
 
-      <ul className="mt-4 space-y-3">
-        {links.map(({ href, icon: Icon, title, text, destaque }) => (
+      <ul className="mt-3 space-y-3">
+        {links.map(({ href, icon: Icon, title, text }) => (
           <li key={title}>
             <a
               href={href}
-              className={`group flex items-center gap-4 rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-raised ${
-                destaque ? "border-brand-300 bg-brand-50" : "border-slate-200 bg-white hover:border-brand-300"
-              }`}
+              className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-raised"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
                 <Icon size={20} aria-hidden />
