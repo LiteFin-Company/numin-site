@@ -4,7 +4,7 @@ import { SITE, TRUST_LINE_SEM_PRAZO } from "@/lib/site";
 import { getAllPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
 
-// Página do link da bio do Instagram (@numinfin). É navegação, não conteúdo:
+// Página do link da bio do Instagram (@numinoficial). É navegação, não conteúdo:
 // fica fora do sitemap e do llms.txt e não entra no Google (noindex).
 // Refaz a cada hora para o guia mais recente trocar sozinho na data dele.
 export const revalidate = 3600;
