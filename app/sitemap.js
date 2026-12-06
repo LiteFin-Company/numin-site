@@ -13,6 +13,9 @@ const UPDATED = {
   ...Object.fromEntries(FEATURE_PAGES.map((p) => [p.href, p.updated])),
 };
 
+// Refaz a cada hora: um post agendado entra no sitemap no dia da publicação.
+export const revalidate = 3600;
+
 export default function sitemap() {
   const posts = getAllPosts();
   const latestNews = new Date(NOVIDADES[0].date);

@@ -22,6 +22,7 @@ draft: false
 - `icon` escolhe o ícone da capa ilustrada (fundo e formas da marca são automáticos). Opções: `conciliacao`, `fluxo-de-caixa`, `dre`, `banco`, `documento` (padrão), `metas`, `impostos`, `equipe`, `cartao`, `reserva`. Para um ícone novo, inclua-o em `COVER_ICONS` (`components/PostCover.jsx`).
 - `cover` (opcional) troca a capa ilustrada por uma imagem em `public/blog/`, de preferência 1200×660, com `coverAlt` descrevendo a imagem.
 - `draft: true` esconde o post da lista, do sitemap e do endereço.
+- `date` no futuro **agenda** o post: ele fica fora do site (lista, página, sitemap, llms.txt e `/links`) até esse dia, no horário de Brasília, e aparece sozinho na data, sem novo deploy (as páginas se refazem a cada hora, então pode levar até 1 h depois da meia-noite). Basta fazer o merge antes.
 
 ## Texto
 
