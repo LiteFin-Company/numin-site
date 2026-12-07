@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
-import { SITE, TRUST_LINE, FEATURE_PAGES } from "@/lib/site";
+import { SITE, TRUST_LINE, FEATURE_PAGES, SEGMENT_PAGES } from "@/lib/site";
 import { featurePageLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 
 // Molde das páginas de funcionalidade (SEO, fase 2, lote A): termo buscado no
@@ -54,7 +54,7 @@ export default function FeaturePage({
   related = [],
   ctaTitle,
 }) {
-  const modified = FEATURE_PAGES.find((p) => p.href === href)?.updated;
+  const modified = [...FEATURE_PAGES, ...SEGMENT_PAGES].find((p) => p.href === href)?.updated;
   const jsonLd = featurePageLd({ href, title, description, modified, faqs });
   const faqName = href.replace(/^\//, "");
 

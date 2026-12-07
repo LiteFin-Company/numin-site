@@ -1,4 +1,4 @@
-import { SITE, CONTENT_PAGES, LEGAL_PAGES, FEATURE_PAGES } from "@/lib/site";
+import { SITE, CONTENT_PAGES, LEGAL_PAGES, FEATURE_PAGES, SEGMENT_PAGES } from "@/lib/site";
 import { getAllPosts } from "@/lib/posts";
 import { NOVIDADES } from "@/content/novidades";
 
@@ -10,7 +10,7 @@ const UPDATED = {
   "/termos": "2026-11-18",
   "/privacidade": "2026-12-03",
   // Páginas de funcionalidade: a data de cada uma mora em FEATURE_PAGES (lib/site.js).
-  ...Object.fromEntries(FEATURE_PAGES.map((p) => [p.href, p.updated])),
+  ...Object.fromEntries([...FEATURE_PAGES, ...SEGMENT_PAGES].map((p) => [p.href, p.updated])),
 };
 
 // Refaz a cada hora: um post agendado entra no sitemap no dia da publicação.
@@ -30,6 +30,7 @@ export default function sitemap() {
     // A home mostra planos e recursos: muda junto com as Novidades do produto.
     { url: SITE.url, lastModified: latestNews, changeFrequency: "weekly", priority: 1 },
     ...FEATURE_PAGES.map((p) => ({ url: `${SITE.url}${p.href}`, lastModified: dateOf(p.href), changeFrequency: "monthly", priority: 0.8 })),
+    ...SEGMENT_PAGES.map((p) => ({ url: `${SITE.url}${p.href}`, lastModified: dateOf(p.href), changeFrequency: "monthly", priority: 0.8 })),
     ...CONTENT_PAGES.map((p) => ({ url: `${SITE.url}${p.href}`, lastModified: dateOf(p.href), changeFrequency: "monthly", priority: 0.8 })),
     // Posts em Markdown (os artigos antigos já entram por CONTENT_PAGES).
     ...posts
