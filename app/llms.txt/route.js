@@ -1,5 +1,5 @@
 import {
-  SITE, PLANS, ORG_ADDON, FEATURES, BANK_INTEGRATIONS, FAQ, FOUNDER_OFFER, CONTENT_PAGES, LEGAL_PAGES, FEATURE_PAGES,
+  SITE, PLANS, ORG_ADDON, FEATURES, BANK_INTEGRATIONS, FAQ, FOUNDER_OFFER, CONTENT_PAGES, LEGAL_PAGES, FEATURE_PAGES, SEGMENT_PAGES,
 } from "@/lib/site";
 import { getAllPosts } from "@/lib/posts";
 import { NOVIDADES } from "@/content/novidades";
@@ -48,6 +48,10 @@ function body() {
     "## Funcionalidades em detalhe",
     "",
     ...FEATURE_PAGES.map((p) => `- [${p.label}](${SITE.url}${p.href}): ${p.desc}`),
+    "",
+    "## Para quem",
+    "",
+    ...SEGMENT_PAGES.map((p) => `- [${SITE.name} para ${p.label.toLowerCase()}](${SITE.url}${p.href}): ${p.desc}`),
     "",
     "## Perguntas frequentes",
     "",
