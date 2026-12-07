@@ -24,6 +24,16 @@ draft: false
 - `draft: true` esconde o post da lista, do sitemap e do endereço.
 - `date` no futuro **agenda** o post: ele fica fora do site (lista, página, sitemap, llms.txt e `/links`) até esse dia, no horário de Brasília, e aparece sozinho na data, sem novo deploy (as páginas se refazem a cada hora, então pode levar até 1 h depois da meia-noite). Basta fazer o merge antes.
 
+## Perguntas frequentes (opcional)
+
+```markdown
+faq:
+  - q: "A pergunta, como alguém buscaria?"
+    a: "A resposta em uma ou duas frases, sem Markdown."
+```
+
+Aparecem no fim do post e entram no Google como FAQ (FAQPage).
+
 ## Texto
 
 Depois do cabeçalho, escreva em Markdown: `## Seção`, `### Subseção`, `**negrito**`, listas com `-` ou `1.`, links `[texto](/fluxo-de-caixa)` e imagens `![descrição](/blog/imagem.webp)`.

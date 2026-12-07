@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import PostCover from "@/components/PostCover";
+import Faq from "@/components/Faq";
 import { SITE } from "@/lib/site";
-import { articleLd, breadcrumbLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
+import { articleLd, breadcrumbLd, faqLd, jsonLdHtml, pageMetadata } from "@/lib/seo";
 import { getAllPosts, getPost, getPostSlugs, formatPostDate } from "@/lib/posts";
 
 // Slugs publicados saem prontos do build. Um post agendado vira página na
@@ -51,6 +52,7 @@ export default async function PostPage({ params }) {
         ...(post.cover ? { image: `${SITE.url}${post.cover}` } : {}),
       },
       breadcrumbLd({ href: post.href, title: post.title }),
+      ...(post.faqs.length ? [faqLd(post.faqs)] : []),
     ],
   };
 
@@ -91,6 +93,15 @@ export default async function PostPage({ params }) {
 
         {/* HTML gerado no build a partir do Markdown do repositório (conteúdo nosso, não do usuário). */}
         <div className="post-body mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
+
+        {post.faqs.length > 0 && (
+          <section className="mt-14">
+            <h2 className="text-2xl font-bold tracking-tight text-ink">Perguntas frequentes</h2>
+            <div className="mt-6">
+              <Faq items={post.faqs} name="faq-post" />
+            </div>
+          </section>
+        )}
 
         {related.length > 0 && (
           <aside className="mt-14">
