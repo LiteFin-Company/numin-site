@@ -27,7 +27,7 @@ export default function ConteudoPage() {
             Guias para o financeiro da sua empresa
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Conciliação, fluxo de caixa, DRE e as novidades do Numin, explicados de forma prática para quem
+            Conciliação, fluxo de caixa, DRE e o dia a dia do financeiro, explicados de forma prática para quem
             cuida do dinheiro da empresa.
           </p>
         </header>
