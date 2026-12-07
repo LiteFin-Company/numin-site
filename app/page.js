@@ -10,7 +10,7 @@ import FeatureList from "@/components/FeatureList";
 import PartnerForm from "@/components/PartnerForm";
 import {
   SITE, SECURITY, PLANS, FAQ, BANK_INTEGRATIONS, OFX_FALLBACK, FOUNDER_OFFER, FOUNDERS,
-  TRUST_LINE, FEATURES,
+  TRUST_LINE, FEATURES, CLIENTS,
 } from "@/lib/site";
 import { ORG_ID, WEBSITE_ID, SAME_AS, jsonLdHtml } from "@/lib/seo";
 import { COMPANY } from "@/lib/empresa";
@@ -116,6 +116,29 @@ export default function Home() {
       />
 
       <Hero />
+
+      {/* Clientes: faixa curta, logos numa cor só para não competir com a marca.
+          O tamanho de cada logo sai de lib/site.js (CLIENTS), em escala menor. */}
+      <section id="clientes" aria-labelledby="clientes-titulo" className="anchor border-b border-ink/5 py-8 md:py-10">
+        <div className="container-x text-center">
+          <h2 id="clientes-titulo" className="eyebrow">Empresas que usam o Numin</h2>
+          <ul className="mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-5 md:gap-x-12">
+            {CLIENTS.map((c) => (
+              <li key={c.name} className="flex items-center">
+                <Image
+                  src={c.src}
+                  alt={c.name}
+                  width={c.width}
+                  height={c.height}
+                  unoptimized
+                  className="h-[calc(var(--h)*0.55px)] w-[calc(var(--w)*0.55px)] opacity-55 brightness-0 md:h-[calc(var(--h)*0.7px)] md:w-[calc(var(--w)*0.7px)]"
+                  style={{ "--w": c.width, "--h": c.height }}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* Funcionalidades: lista com detalhe e print da tela */}
       <section id="funcionalidades" className="section anchor bg-nuvem">
