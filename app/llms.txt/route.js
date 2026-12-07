@@ -2,7 +2,6 @@ import {
   SITE, PLANS, ORG_ADDON, FEATURES, BANK_INTEGRATIONS, FAQ, FOUNDER_OFFER, CONTENT_PAGES, LEGAL_PAGES, FEATURE_PAGES, SEGMENT_PAGES,
 } from "@/lib/site";
 import { getAllPosts } from "@/lib/posts";
-import { NOVIDADES } from "@/content/novidades";
 
 // /llms.txt: resumo do site em Markdown para assistentes de IA e buscadores
 // (formato proposto em https://llmstxt.org). Gerado no build a partir de
@@ -65,7 +64,6 @@ function body() {
     `- [Planos e preços](${SITE.url}/#precos)`,
     `- [Conexão via MCP com Claude e ChatGPT](${SITE.url}/conexao-mcp)`,
     `- [Segurança](${SITE.url}/seguranca)`,
-    `- [Novidades do produto](${SITE.url}/novidades): última atualização em ${NOVIDADES[0].date}, "${NOVIDADES[0].title}"`,
     ...CONTENT_PAGES.filter((p) => p.href === "/conteudo").map((p) => `- [${p.label}](${SITE.url}${p.href})`),
     "",
     "## Optional",

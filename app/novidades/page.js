@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import { SITE, TRUST_LINE } from "@/lib/site";
@@ -24,7 +25,13 @@ const grupos = NOVIDADES.reduce((acc, item) => {
   return acc;
 }, []);
 
+// Página escondida a pedido do Rafael (07/12/2026): fora do rodapé, do sitemap
+// e do llms.txt, e a URL responde 404. Para mostrar de novo, apague o notFound()
+// e devolva os links.
+const ESCONDIDA = true;
+
 export default function NovidadesPage() {
+  if (ESCONDIDA) notFound();
   return (
     <>
       <section className="bg-white">

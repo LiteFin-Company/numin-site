@@ -38,7 +38,6 @@ export default function sitemap() {
       .map((p) => ({ url: `${SITE.url}${p.href}`, lastModified: new Date(p.date), changeFrequency: "monthly", priority: 0.7 })),
     { url: `${SITE.url}/conexao-mcp`, lastModified: dateOf("/conexao-mcp"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/seguranca`, lastModified: dateOf("/seguranca"), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE.url}/novidades`, lastModified: latestNews, changeFrequency: "weekly", priority: 0.6 },
     ...LEGAL_PAGES.map((p) => ({ url: `${SITE.url}${p.href}`, lastModified: dateOf(p.href), changeFrequency: "yearly", priority: 0.3 })),
   ];
 }
