@@ -76,7 +76,7 @@ const BASES_LEGAIS = [
   },
   {
     title: "Identificar a empresa contratante, cobrar a assinatura e cumprir obrigações fiscais",
-    dados: "Razão social, nome fantasia, CNPJ ou CPF, endereço, e-mail, telefone e dados de cobrança da assinatura.",
+    dados: "Razão social, nome fantasia, CNPJ, endereço, e-mail, telefone e dados de cobrança da assinatura.",
     base: "Execução de contrato (art. 7º, V) e cumprimento de obrigação legal ou regulatória (art. 7º, II).",
   },
   {
@@ -233,7 +233,7 @@ const SECTIONS = [
         <H3>Cadastro da organização</H3>
         <List>
           <li>
-            Nome ou razão social, CNPJ (ou CPF, quando a organização é de pessoa física) e segmento de atuação,
+            Razão social, CNPJ e segmento de atuação,
             pedidos no cadastro.
           </li>
           <li>Nome fantasia, e-mail, telefone e endereço, opcionais e editáveis pelo administrador.</li>

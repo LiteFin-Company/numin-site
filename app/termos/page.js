@@ -88,7 +88,7 @@ const SECTIONS = [
     body: (
       <List>
         <li>
-          <B>Cliente:</B> a empresa (ou pessoa física) titular de uma organização no Numin, que contrata o serviço.
+          <B>Cliente:</B> a empresa titular de uma organização no Numin, que contrata o serviço.
         </li>
         <li>
           <B>Usuário:</B> a pessoa física com login no Numin, que acessa uma ou mais organizações.
@@ -160,8 +160,8 @@ const SECTIONS = [
       <List>
         <li>Para usar o Numin, você precisa ter 18 anos ou mais e capacidade para contratar.</li>
         <li>
-          Os dados do cadastro devem ser verdadeiros, completos e atualizados, incluindo o CNPJ (ou CPF) da
-          organização. Você responde pela veracidade do que informar.
+          Os dados do cadastro devem ser verdadeiros, completos e atualizados, incluindo o CNPJ da
+          organização. O Numin é oferecido só a empresas (pessoa jurídica, com CNPJ). Você responde pela veracidade do que informar.
         </li>
         <li>
           O login é pessoal e intransferível. Cada pessoa deve ter o seu próprio usuário, e compartilhar um login
@@ -231,7 +231,7 @@ const SECTIONS = [
           <A href="#cancelamento">cláusula de cancelamento</A>.
         </li>
         <li>
-          O teste é oferecido uma vez por empresa (CNPJ ou CPF). Podemos encerrá-lo antes do prazo em caso de abuso,
+          O teste é oferecido uma vez por empresa (CNPJ). Podemos encerrá-lo antes do prazo em caso de abuso,
           como a criação repetida de organizações para prolongar o teste.
         </li>
       </List>
@@ -315,7 +315,7 @@ const SECTIONS = [
             volta em uma nova contratação.
           </li>
           <li>
-            A oferta vale para uma organização por empresa (CNPJ ou CPF), não é transferível e não se acumula com
+            A oferta vale para uma organização por empresa (CNPJ), não é transferível e não se acumula com
             outros descontos. As vagas são contadas pela ordem de contratação.
           </li>
         </List>
