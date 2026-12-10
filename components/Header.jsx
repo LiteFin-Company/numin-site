@@ -38,7 +38,7 @@ export default function Header() {
             <span>
               <strong className="font-semibold">{FOUNDER_OFFER.name}:</strong>{" "}
               <span className="hidden sm:inline">
-                {FOUNDER_OFFER.slots} vagas com {FOUNDER_OFFER.freeMonths} meses grátis e depois {FOUNDER_OFFER.price}{FOUNDER_OFFER.period} para sempre.
+                {FOUNDER_OFFER.slots} vagas com {FOUNDER_OFFER.freeMonths} meses grátis e depois {FOUNDER_OFFER.price}{FOUNDER_OFFER.period}.
               </span>
               <span className="sm:hidden">{FOUNDER_OFFER.freeMonths} meses grátis, depois {FOUNDER_OFFER.price}{FOUNDER_OFFER.period}.</span>
             </span>

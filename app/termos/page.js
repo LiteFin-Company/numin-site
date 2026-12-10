@@ -37,8 +37,12 @@ function PrivacyLink() {
   );
 }
 
-function H3({ children }) {
-  return <h3 className="pt-4 text-lg font-semibold text-ink">{children}</h3>;
+function H3({ id, children }) {
+  return (
+    <h3 id={id} className={`pt-4 text-lg font-semibold text-ink${id ? " anchor" : ""}`}>
+      {children}
+    </h3>
+  );
 }
 
 function List({ children }) {
@@ -298,7 +302,8 @@ const SECTIONS = [
           dias antes da vigência. Se não concordar com o novo preço, você pode cancelar antes que ele passe a valer,
           sem multa.
         </p>
-        <H3>Oferta Parceiros Numin</H3>
+        {/* Âncora usada pelo site (lib/site.js, FOUNDER_OFFER.terms). */}
+        <H3 id="oferta-parceiros">Oferta Parceiros Numin</H3>
         <List>
           <li>
             As 10 primeiras empresas que contratarem o plano Profissional pela oferta Parceiros Numin usam o plano{" "}

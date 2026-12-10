@@ -303,8 +303,8 @@ export default function Home() {
               <span className="tabnum whitespace-nowrap">
                 {FOUNDER_OFFER.price}
                 {FOUNDER_OFFER.period}
-              </span>{" "}
-              para sempre.
+              </span>
+              .
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-white/85">
               Plano {FOUNDER_OFFER.plan} para as <span className="tabnum">{FOUNDER_OFFER.slots}</span> primeiras empresas. Preço normal:{" "}
@@ -312,6 +312,10 @@ export default function Home() {
                 {FOUNDER_OFFER.original}
                 {FOUNDER_OFFER.period}
               </span>
+              . O valor de parceiro vale sem reajuste enquanto a assinatura estiver ativa e sem interrupção.{" "}
+              <Link href={FOUNDER_OFFER.terms} className="font-semibold text-white underline underline-offset-4 hover:text-ciano">
+                Veja as regras nos Termos de Uso
+              </Link>
               .
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

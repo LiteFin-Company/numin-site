@@ -38,7 +38,7 @@ function body() {
       `- Empresa adicional: ${ORG_ADDON[p.name]}${p.period}`,
       "",
     ]),
-    `Oferta ${FOUNDER_OFFER.name}: ${FOUNDER_OFFER.slots} vagas no plano ${FOUNDER_OFFER.plan}, ${FOUNDER_OFFER.freeMonths} meses grátis e depois ${FOUNDER_OFFER.price}${FOUNDER_OFFER.period} para sempre (preço normal ${FOUNDER_OFFER.original}${FOUNDER_OFFER.period}).`,
+    `Oferta ${FOUNDER_OFFER.name}: ${FOUNDER_OFFER.slots} vagas no plano ${FOUNDER_OFFER.plan}, ${FOUNDER_OFFER.freeMonths} meses grátis e depois ${FOUNDER_OFFER.price}${FOUNDER_OFFER.period}, sem reajuste enquanto a assinatura estiver ativa e sem interrupção (preço normal ${FOUNDER_OFFER.original}${FOUNDER_OFFER.period}). Regras nos [Termos de Uso](${SITE.url}${FOUNDER_OFFER.terms}).`,
     "",
     "## Funcionalidades",
     "",

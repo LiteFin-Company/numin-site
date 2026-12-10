@@ -7,20 +7,63 @@ import { SITE, PARTNER_FORM } from "@/lib/site";
 const LIMITS = { name: 120, email: 160, whatsapp: 20, company: 120, industry: 120, pain: 2000 };
 
 const clean = (value, max) => (typeof value === "string" ? value.trim().slice(0, max) : "");
+// Campo de uma linha (vai no assunto e na tabela do e-mail): quebra de linha vira espaço.
+const line = (value, max) => clean(typeof value === "string" ? value.replace(/[\r\n]+/g, " ") : value, max);
+
+// Só aceita envio vindo do próprio site: numin.com.br, www.numin.com.br e o
+// host em que esta rota está rodando (cobre os previews da Vercel e o
+// localhost). O navegador sempre manda Origin num POST com fetch; sem Origin,
+// vale o Referer.
+const ALLOWED_HOSTS = new Set([new URL(SITE.url).host, new URL(SITE.url).host.replace(/^www\./, "")]);
+
+function fromOwnSite(request) {
+  const source = request.headers.get("origin") || request.headers.get("referer");
+  if (!source) return false;
+  let host;
+  try {
+    host = new URL(source).host;
+  } catch {
+    return false;
+  }
+  return ALLOWED_HOSTS.has(host) || host === request.headers.get("host");
+}
+
+// Limite por IP: 5 envios a cada 10 minutos. Fica na memória de cada instância
+// da função, então é só um freio (instâncias diferentes não somam e o contador
+// zera quando a instância é reciclada); não substitui o firewall da Vercel.
+const RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 };
+const recentSends = new Map();
+
+function clientIp(request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  return (forwarded && forwarded.split(",")[0].trim()) || request.headers.get("x-real-ip") || "desconhecido";
+}
+
+function overLimit(ip, now = Date.now()) {
+  for (const [key, times] of recentSends) {
+    const fresh = times.filter((t) => now - t < RATE_LIMIT.windowMs);
+    if (fresh.length) recentSends.set(key, fresh);
+    else recentSends.delete(key);
+  }
+  const times = recentSends.get(ip) || [];
+  if (times.length >= RATE_LIMIT.max) return true;
+  recentSends.set(ip, [...times, now]);
+  return false;
+}
 
 const escapeHtml = (text) =>
   text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 function validate(body) {
   const data = {
-    name: clean(body.name, LIMITS.name),
-    email: clean(body.email, LIMITS.email),
-    whatsapp: clean(body.whatsapp, LIMITS.whatsapp),
-    company: clean(body.company, LIMITS.company),
-    industry: clean(body.industry, LIMITS.industry),
-    teamSize: clean(body.teamSize, 40),
-    currentControl: clean(body.currentControl, 40),
-    bank: clean(body.bank, 40),
+    name: line(body.name, LIMITS.name),
+    email: line(body.email, LIMITS.email),
+    whatsapp: line(body.whatsapp, LIMITS.whatsapp),
+    company: line(body.company, LIMITS.company),
+    industry: line(body.industry, LIMITS.industry),
+    teamSize: line(body.teamSize, 40),
+    currentControl: line(body.currentControl, 40),
+    bank: line(body.bank, 40),
     pain: clean(body.pain, LIMITS.pain),
   };
   const digits = data.whatsapp.replace(/\D/g, "");
@@ -58,6 +101,13 @@ function buildEmail(d) {
 }
 
 export async function POST(request) {
+  if (!fromOwnSite(request)) {
+    return Response.json({ error: "Envio não permitido. Use o formulário do site." }, { status: 403 });
+  }
+  if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
+    return Response.json({ error: "Envio inválido." }, { status: 415 });
+  }
+
   let body;
   try {
     body = await request.json();
@@ -70,6 +120,13 @@ export async function POST(request) {
 
   const { data, error } = validate(body ?? {});
   if (error) return Response.json({ error }, { status: 400 });
+
+  if (overLimit(clientIp(request))) {
+    return Response.json(
+      { error: `Recebemos vários envios seguidos. Tente de novo em alguns minutos ou escreva para ${SITE.email}.` },
+      { status: 429 },
+    );
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
