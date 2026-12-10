@@ -7,14 +7,19 @@ import { NOVIDADES } from "@/content/novidades";
 const UPDATED = {
   "/conexao-mcp": "2026-12-03",
   "/seguranca": "2026-11-18",
-  "/termos": "2026-11-18",
-  "/privacidade": "2026-12-03",
+  "/termos": "2026-12-09",
+  "/privacidade": "2026-12-09",
   // Páginas de funcionalidade: a data de cada uma mora em FEATURE_PAGES (lib/site.js).
   ...Object.fromEntries([...FEATURE_PAGES, ...SEGMENT_PAGES].map((p) => [p.href, p.updated])),
 };
 
-// Refaz a cada hora: um post agendado entra no sitemap no dia da publicação.
-export const revalidate = 3600;
+// Gerado a cada pedido. O sitemap é uma rota especial que o Next guarda em cache
+// por padrão, e na Vercel ele saía como arquivo estático do build: o
+// `revalidate = 3600` (que funciona no llms.txt, rota comum) não refazia o
+// arquivo, e um post agendado só entrava no próximo deploy. Com `force-dynamic`
+// o post entra no sitemap no dia da publicação (horário de Brasília), como na
+// lista, na página do post e no llms.txt. O custo é ler os .md de content/posts.
+export const dynamic = "force-dynamic";
 
 export default function sitemap() {
   const posts = getAllPosts();
