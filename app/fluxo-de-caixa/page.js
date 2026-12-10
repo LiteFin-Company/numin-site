@@ -248,7 +248,7 @@ export default function FluxoDeCaixaPage() {
 
         <section className="card mt-14 text-center">
           <h2 className="text-2xl font-bold tracking-tight text-ink md:text-3xl">
-            Troque a planilha por um caixa que se atualiza sozinho
+            Troque a planilha por um fluxo de caixa com previsto e realizado
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-lg text-muted">
             Contas a pagar e a receber, conciliação, fluxo de caixa e DRE em um só lugar.

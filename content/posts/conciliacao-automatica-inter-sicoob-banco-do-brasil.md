@@ -1,5 +1,5 @@
 ---
-title: "Conciliação automática: o Numin agora se conecta ao Inter, Sicoob e Banco do Brasil"
+title: "Integração com Inter, Sicoob e Banco do Brasil: o extrato no Numin com um clique"
 description: "Com a integração pela API oficial do banco, o extrato vem direto para o Numin com um clique e as transações ficam prontas para conciliar, sem baixar arquivo."
 date: 2026-10-02
 category: Novidades
